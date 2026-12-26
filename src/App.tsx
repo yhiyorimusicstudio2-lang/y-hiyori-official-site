@@ -14,7 +14,7 @@ import { SiFacebook, SiLine, SiX } from "react-icons/si";
 import { works, type WorkItem } from "./data/works";
 import { youtubeVideos } from "./data/youtube";
 import { calculateAge } from "./data/profile";
-import { artistProfile, getRelease, releases, type Release } from "./data/releases";
+import { artistProfile, getRelease, type Release } from "./data/releases";
 import type { Language } from "./data/translations";
 import { translations } from "./data/translations";
 
@@ -356,10 +356,6 @@ function App() {
             aria-hidden="true"
           />
 
-          <div className="hero-kana" aria-hidden="true">
-            <span>{t.hero.kana}</span>
-          </div>
-
           <motion.div
             className="hero-inner"
             style={
@@ -527,7 +523,7 @@ function App() {
               <h2 className="display-title">{t.discography.title}</h2>
             </Reveal>
 
-            <div className="works-grid">
+            <div className={works.length === 1 ? "works-grid single" : "works-grid"}>
               {works.map((work, index) => (
                 <Reveal key={`${work.title}-${index}`} delay={index * 0.08} reduce={reduce}>
                   <button
@@ -557,21 +553,12 @@ function App() {
                       <h3>{work.title}</h3>
                       <p>{work.artist}</p>
                       {work.release ? <span>{work.release}</span> : null}
+                      <strong className="work-more">{t.modal.detail}</strong>
                     </div>
                   </button>
                 </Reveal>
               ))}
             </div>
-
-            <Reveal className="works-listen" reduce={reduce}>
-              <button
-                type="button"
-                className="primary-btn"
-                onClick={() => openReleasePage(releases[0].slug)}
-              >
-                {t.modal.listen}
-              </button>
-            </Reveal>
           </div>
         </section>
 
@@ -1077,7 +1064,7 @@ function App() {
             </div>
           </div>
 
-          <nav className="nav">
+          <nav className={pageView === "home" ? "nav nav-home" : "nav"}>
             {pageView === "home" ? (
               <>
                 <a href="#profile">{t.nav.profile}</a>

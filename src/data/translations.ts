@@ -105,6 +105,7 @@ type TranslationSchema = {
   };
 };
 
+// 日本語の \u200b は「ここで改行してよい」目印（画面には表示されない）
 export const translations: Record<Language, TranslationSchema> = {
   ja: {
     nav: {
@@ -117,9 +118,9 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       eyebrow: "Composer / Track Maker / Producer",
       profileText:
-        "現在{age}歳でK-popアーティストに楽曲提供を目標に活動しています。",
+        "現在{age}歳で\u200bK-popアーティストに\u200b楽曲提供を\u200b目標に\u200b活動しています。",
       subtitle:
-        "韓国でFull8loom gloryface作曲家と楽曲制作。821sound見学を経験。",
+        "韓国で\u200bFull8loom gloryface\u200b作曲家と\u200b楽曲制作。\u200b821sound見学を\u200b経験。",
       worksCta: "作品を見る",
       contactCta: "お問い合わせ",
       scroll: "Scroll",

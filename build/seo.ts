@@ -1,5 +1,5 @@
 import type { Plugin } from "vite";
-import { calculateAge } from "../src/data/profile.ts";
+import { BIRTH } from "../src/data/profile.ts";
 import { releases, type Release } from "../src/data/releases.ts";
 
 /*
@@ -56,7 +56,7 @@ export function seo(): Plugin {
     name: "site-seo",
     transformIndexHtml: (html) =>
       html
-        .replaceAll("%AGE%", String(calculateAge()))
+        .replaceAll("%BIRTH_YEAR%", String(BIRTH.year))
         .replaceAll("%SITE_URL%", siteUrl),
     generateBundle() {
       if (!siteUrl) {
