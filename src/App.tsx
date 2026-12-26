@@ -15,6 +15,7 @@ import { works, type WorkItem } from "./data/works";
 import { youtubeVideos } from "./data/youtube";
 import { calculateAge } from "./data/profile";
 import { artistProfile, getRelease, type Release } from "./data/releases";
+import { detectLanguage, saveLanguage } from "./data/language";
 import type { Language } from "./data/translations";
 import { translations } from "./data/translations";
 
@@ -77,7 +78,7 @@ function Reveal({
 }
 
 function App() {
-  const [language, setLanguage] = useState<Language>("ja");
+  const [language, setLanguage] = useState<Language>(detectLanguage);
   const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
   const [pageView, setPageView] = useState<PageView>("home");
   const [contactStep, setContactStep] = useState<ContactStep>("form");
@@ -1087,7 +1088,10 @@ function App() {
                 key={lang}
                 type="button"
                 className={language === lang ? "lang-btn active" : "lang-btn"}
-                onClick={() => setLanguage(lang)}
+                onClick={() => {
+                  setLanguage(lang);
+                  saveLanguage(lang);
+                }}
               >
                 {lang === "ja" ? "JP" : lang === "ko" ? "KR" : "EN"}
               </button>
