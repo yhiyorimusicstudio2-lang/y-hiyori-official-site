@@ -13,7 +13,8 @@ import { FaInstagram, FaLink, FaTiktok, FaYoutube } from "react-icons/fa";
 import { SiFacebook, SiLine, SiX } from "react-icons/si";
 import { works, type WorkItem } from "./data/works";
 import { youtubeVideos } from "./data/youtube";
-import { artistProfile, getRelease, type Release } from "./data/releases";
+import { calculateAge } from "./data/profile";
+import { artistProfile, getRelease, releases, type Release } from "./data/releases";
 import type { Language } from "./data/translations";
 import { translations } from "./data/translations";
 
@@ -34,21 +35,6 @@ type ContactFormState = {
 type ValidationErrors = Partial<Record<keyof ContactFormState | "inquiryType", string>>;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-// 生年月日 — 実際の誕生日に合わせて変更してください。
-// {age} トークンがこの日付を基準に「満年齢」へ自動で置き換わります。
-const BIRTH = { year: 2008, month: 9, day: 9 };
-
-function calculateAge(birth: { year: number; month: number; day: number }) {
-  const now = new Date();
-  let age = now.getFullYear() - birth.year;
-  const month = now.getMonth() + 1;
-  const day = now.getDate();
-  const beforeBirthday =
-    month < birth.month || (month === birth.month && day < birth.day);
-  if (beforeBirthday) age -= 1;
-  return age;
-}
 
 function usePrefersReducedMotion() {
   const [reduce, setReduce] = useState(false);
@@ -151,7 +137,7 @@ function App() {
   const hintOpacity = useTransform(heroProg, [0, 0.18], [1, 0]);
   const stageGlow = useTransform(heroProg, [0, 1], [1, 0.15]);
 
-  const age = useMemo(() => calculateAge(BIRTH), []);
+  const age = useMemo(() => calculateAge(), []);
   const withAge = (text: string) => text.replace(/\{age\}/g, String(age));
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
@@ -220,6 +206,14 @@ function App() {
     setSubmitMessage("");
     setSubmitError(false);
     window.history.pushState(null, "", "#contact-page");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const openReleasePage = (slug: string) => {
+    setSelectedWork(null);
+    setReleaseSlug(slug);
+    setPageView("release");
+    window.history.pushState(null, "", `#release/${slug}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -409,6 +403,7 @@ function App() {
                       src="/profile.jpeg"
                       alt="y-Hiyori — Yamaguchi Hiyori"
                       className="portrait-image"
+                      fetchPriority="high"
                       onError={(event) => {
                         const target = event.currentTarget;
                         target.style.display = "none";
@@ -494,6 +489,7 @@ function App() {
                   >
                     <iframe
                       className="sound-embed"
+                      loading="lazy"
                       src={youtubeVideos[currentVideoIndex].embedUrl}
                       title={`youtube-video-${youtubeVideos[currentVideoIndex].id}`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -543,6 +539,8 @@ function App() {
                       <img
                         src={work.image}
                         alt={`${work.artist} - ${work.title}`}
+                        loading="lazy"
+                        decoding="async"
                         onError={(event) => {
                           const target = event.currentTarget;
                           target.style.display = "none";
@@ -564,6 +562,16 @@ function App() {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal className="works-listen" reduce={reduce}>
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => openReleasePage(releases[0].slug)}
+              >
+                {t.modal.listen}
+              </button>
+            </Reveal>
           </div>
         </section>
 
@@ -587,7 +595,7 @@ function App() {
 
   /* ---------- RELEASE ---------- */
   const buildReleaseUrl = (slug: string) =>
-    `${window.location.origin}${window.location.pathname}#release/${slug}`;
+    `${window.location.origin}/release/${slug}/`;
 
   const handleCopyUrl = async () => {
     try {
@@ -1179,13 +1187,24 @@ function App() {
                   ))}
                 </div>
 
-                <button
-                  type="button"
-                  className="ghost-btn modal-close-btn"
-                  onClick={() => setSelectedWork(null)}
-                >
-                  {t.modal.close}
-                </button>
+                <div className="modal-actions">
+                  {selectedWork.releaseSlug ? (
+                    <button
+                      type="button"
+                      className="primary-btn"
+                      onClick={() => openReleasePage(selectedWork.releaseSlug!)}
+                    >
+                      {t.modal.listen}
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="ghost-btn"
+                    onClick={() => setSelectedWork(null)}
+                  >
+                    {t.modal.close}
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>

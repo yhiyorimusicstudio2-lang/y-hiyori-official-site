@@ -54,7 +54,8 @@ export const artistProfile = {
 
 /*
  * 新しいリリースの追加方法
- * 1. public/images/ にジャケット画像を置く（例: /images/新曲.png）
+ * 1. public/images/ にジャケット画像を置く（例: /images/my-new-song.jpg）
+ *    表示を軽くするため、1080px四方・300KB以下のJPEGがおすすめ
  * 2. 下の releases 配列の「先頭」にオブジェクトを1つ追加する（先頭＝最新として表示）
  *    slug はURLの末尾になります（例: slug: "my-new-song" → /#release/my-new-song）
  * 3. 配信リンク（links）やクレジット（credits）は既存の項目をコピーして書き換える
@@ -64,7 +65,7 @@ export const releases: Release[] = [
     slug: "you-dream-mine",
     title: "You dream & mine",
     artist: "y-Hiyori",
-    cover: "/images/you-dream-mine.png",
+    cover: "/images/you-dream-mine.jpg",
     releaseDate: "2026/04/30",
     links: [
       {

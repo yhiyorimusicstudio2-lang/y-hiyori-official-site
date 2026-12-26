@@ -832,6 +832,10 @@ img {
   gap: 28px;
 }
 
+.works-listen {
+  margin-top: 40px;
+}
+
 .work-card {
   display: block;
   width: 100%;
@@ -1305,9 +1309,11 @@ img {
   color: var(--muted);
 }
 
-.modal-close-btn {
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 30px;
-  width: fit-content;
 }
 
 /* ---------- responsive ---------- */

@@ -81,6 +81,7 @@ type TranslationSchema = {
     requiredMessage: string;
   };
   modal: {
+    listen: string;
     detail: string;
     close: string;
   };
@@ -203,6 +204,7 @@ export const translations: Record<Language, TranslationSchema> = {
       requiredMessage: "内容を入力してください。",
     },
     modal: {
+      listen: "配信ページを見る",
       detail: "作品詳細",
       close: "閉じる",
     },
@@ -323,6 +325,7 @@ export const translations: Record<Language, TranslationSchema> = {
       requiredMessage: "내용을 입력해 주세요.",
     },
     modal: {
+      listen: "음원 듣기",
       detail: "작품 상세",
       close: "닫기",
     },
@@ -444,6 +447,7 @@ export const translations: Record<Language, TranslationSchema> = {
       requiredMessage: "Please enter your message.",
     },
     modal: {
+      listen: "Listen Now",
       detail: "Work Detail",
       close: "Close",
     },
